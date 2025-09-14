@@ -1,0 +1,24 @@
+<div>
+  <div *ngIf="!ingresarComoCliente && !ingresarComoAdministrador">
+    <mat-toolbar color="primary" class="navbar">
+      <span class="navbar-brand">Elite Mind</span>
+      <span class="spacer"></span>
+      <button mat-button class="nav-button" routerLink="/invitado/listar productos" routerLinkActive="active">Listar Productos</button>
+      <button mat-button class="nav-button" routerLink="/invitado/ingresar" routerLinkActive="active">Ingresar</button>
+    </mat-toolbar>
+  </div>
+
+  <div *ngIf="ingresarComoAdministrador">
+    <mat-toolbar color="primary" class="navbar">
+      <span class="navbar-brand">Elite Mind</span>
+      <span class="spacer"></span>
+      <button mat-button class="nav-button" routerLink="/administrador/listar productos" routerLinkActive="active">Listar Productos</button>
+      <button mat-button class="nav-button" routerLink="/administrador/crear producto" routerLinkActive="active">Crear producto</button>
+      <button mat-button class="nav-button" routerLinkActive="active" (click)="desconectar()">Desconectar</button>
+    </mat-toolbar>
+  </div>
+
+  <div class="router-outlet-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="container">
+    <h2 class="centrar">Ingresar</h2>
+
+    <form [formGroup]="IngresarDto" (ngSubmit)="ingresar()">
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Correo</mat-label>
+            <input matInput type="email" placeholder="Correo" formControlName="email" />
+            <mat-error *ngIf="IngresarDto.get('email')?.hasError('required')">Este campo es requerido</mat-error>
+            <mat-error *ngIf="IngresarDto.get('email')?.hasError('email')">Formato de correo inválido</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Contraseña</mat-label>
+            <!-- Corregí type="contrasena" a type="password" -->
+            <input matInput type="contrasena" placeholder="Contraseña" formControlName="contrasena" />
+            <mat-error *ngIf="IngresarDto.get('contrasena')?.hasError('required')">Este campo es requerido</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="!IngresarDto.valid">Ingresar</button>
+
+    </form>
+</div>
